@@ -495,7 +495,7 @@ img {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 24px;
 }
 
@@ -579,7 +579,7 @@ img {
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -660,7 +660,7 @@ img {
 
 .membership-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 28px;
   align-items: stretch;
 }
@@ -1126,7 +1126,7 @@ img {
 }
 
 /* ========================================
-   RESPONSIVE — TABLET (768px)
+   RESPONSIVE — LARGE DESKTOP (1200px+)
    ======================================== */
 @media (min-width: 768px) {
   .nav-logo .logo-sub {
@@ -1134,7 +1134,32 @@ img {
   }
 }
 
+/* ========================================
+   RESPONSIVE — TABLET LANDSCAPE (1024px)
+   ======================================== */
 @media (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+  }
+
+  /* About */
+  .about-grid {
+    gap: 40px;
+  }
+
+  /* Membership — stack on tablet */
   .membership-grid {
     grid-template-columns: 1fr;
     max-width: 420px;
@@ -1149,12 +1174,26 @@ img {
   .plan-card.featured:hover {
     transform: translateY(-6px);
   }
+
+  /* Testimonials */
+  .testimonials-grid {
+    gap: 20px;
+  }
+
+  /* Gallery span fix */
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
 }
 
+/* ========================================
+   RESPONSIVE — TABLET PORTRAIT (900px)
+   ======================================== */
 @media (max-width: 900px) {
+  /* About — single column */
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 
   .about-image {
@@ -1162,22 +1201,43 @@ img {
   }
 
   .about-image img {
-    min-height: 300px;
+    min-height: 280px;
+    max-height: 400px;
   }
 
+  .about-text h2 {
+    text-align: center;
+  }
+
+  .about-text p {
+    text-align: center;
+  }
+
+  .about-features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Testimonials — single column */
   .testimonials-grid {
     grid-template-columns: 1fr;
     max-width: 500px;
     margin: 0 auto;
   }
 
+  /* Contact — single column */
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 
+  /* Footer — single column */
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 32px;
+  }
+
+  .footer-brand {
+    grid-column: span 2;
   }
 }
 
@@ -1185,6 +1245,28 @@ img {
    RESPONSIVE — MOBILE (768px)
    ======================================== */
 @media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+
+  .section-header p {
+    font-size: 0.92rem;
+  }
+
+  /* Navbar — hamburger menu */
   .hamburger {
     display: flex;
   }
@@ -1195,12 +1277,15 @@ img {
     right: -100%;
     width: 280px;
     height: 100vh;
+    height: 100dvh;
     background: rgba(10, 10, 10, 0.98);
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 24px;
     transition: right 0.4s ease;
     backdrop-filter: blur(16px);
+    padding: 40px 0;
   }
 
   .nav-links.open {
@@ -1211,23 +1296,36 @@ img {
     font-size: 1.1rem;
   }
 
-  .nav-cta {
-    margin-left: 0;
+  .nav-links a::after {
+    display: none;
   }
 
+  .nav-cta {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+
+  /* Hero */
   .hero {
     min-height: 100svh;
+    min-height: 100dvh;
+    padding: 80px 0 40px;
+  }
+
+  .hero-content {
+    padding: 0 16px;
   }
 
   .hero-content h1 {
-    font-size: clamp(2.2rem, 10vw, 3.5rem);
+    font-size: clamp(2rem, 9vw, 3.2rem);
     letter-spacing: 2px;
+    margin-bottom: 16px;
   }
 
   .hero-content p {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     margin-bottom: 28px;
-    padding: 0 8px;
+    padding: 0 4px;
   }
 
   .hero-btns {
@@ -1238,7 +1336,9 @@ img {
 
   .hero-btns .btn {
     width: 80%;
+    max-width: 300px;
     text-align: center;
+    padding: 13px 24px;
   }
 
   .hero-accent {
@@ -1246,6 +1346,7 @@ img {
     height: 250px;
   }
 
+  /* Stats Bar */
   .stats-bar {
     padding: 20px 0;
   }
@@ -1263,17 +1364,70 @@ img {
     font-size: 0.7rem;
   }
 
+  /* About */
   .about-features {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .about-feature {
+    padding: 16px 8px;
+  }
+
+  .about-feature i {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+  }
+
+  .about-feature h4 {
+    font-size: 0.7rem;
+  }
+
+  .about-image img {
+    min-height: 220px;
+    max-height: 320px;
+  }
+
+  /* Services — 2 columns on mobile */
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
 
-  .services-grid {
-    grid-template-columns: 1fr;
+  .service-card {
+    padding: 24px 16px;
   }
 
+  .service-card .icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 14px;
+  }
+
+  .service-card .icon i {
+    font-size: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .service-card p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  /* Gallery */
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 1/1;
+    border-radius: 8px;
   }
 
   .gallery-item:nth-child(1),
@@ -1281,18 +1435,69 @@ img {
     grid-column: span 1;
   }
 
-  .section {
-    padding: 60px 0;
+  /* Membership */
+  .plan-card {
+    padding: 32px 24px;
   }
 
-  .section-header {
-    margin-bottom: 40px;
+  .plan-price .amount {
+    font-size: 2.6rem;
   }
 
-  .section-header h2 {
-    font-size: 1.8rem;
+  .plan-features li {
+    font-size: 0.82rem;
+    padding: 8px 0;
   }
 
+  /* Testimonials */
+  .testimonial-card {
+    padding: 28px 20px;
+  }
+
+  .testimonial-card .quote {
+    font-size: 0.88rem;
+  }
+
+  /* Contact */
+  .contact-item p,
+  .contact-item a {
+    font-size: 0.82rem;
+  }
+
+  .contact-map {
+    height: 200px;
+    border-radius: 12px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 40px 0 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+
+  .footer-brand {
+    grid-column: span 1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    font-size: 0.75rem;
+  }
+
+  /* WhatsApp */
   .whatsapp-float {
     bottom: 20px;
     right: 20px;
@@ -1303,30 +1508,263 @@ img {
   .whatsapp-float i {
     font-size: 1.4rem;
   }
-
-  .footer-bottom {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
 }
 
+/* ========================================
+   RESPONSIVE — SMALL MOBILE (480px)
+   ======================================== */
 @media (max-width: 480px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
+  .container {
+    padding: 0 14px;
   }
 
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .section-header p {
+    font-size: 0.85rem;
+  }
+
+  /* Hero */
   .hero-content h1 {
-    font-size: 2.2rem;
+    font-size: 2rem;
+    letter-spacing: 1px;
   }
 
-  .btn {
-    padding: 12px 28px;
+  .hero-content p {
     font-size: 0.85rem;
   }
 
   .hero-btns .btn {
     width: 90%;
+    padding: 12px 20px;
+    font-size: 0.8rem;
+  }
+
+  .btn {
+    padding: 11px 24px;
+    font-size: 0.82rem;
+  }
+
+  .btn-small {
+    padding: 9px 22px;
+    font-size: 0.78rem;
+  }
+
+  /* Stats */
+  .stats-bar .container {
+    gap: 12px;
+  }
+
+  .stat-item .stat-number {
+    font-size: 1.1rem;
+  }
+
+  .stat-item .stat-label {
+    font-size: 0.65rem;
+  }
+
+  /* About */
+  .about-text h2 {
+    font-size: 1.4rem;
+  }
+
+  .about-text p {
+    font-size: 0.88rem;
+  }
+
+  .about-features {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .about-feature {
+    padding: 12px 6px;
+  }
+
+  .about-feature i {
+    font-size: 1.2rem;
+  }
+
+  .about-feature h4 {
+    font-size: 0.62rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* Services — single column on very small */
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .service-card {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .service-card .icon {
+    margin: 0;
+    min-width: 50px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .service-card h3 {
+    margin-bottom: 4px;
+    font-size: 1rem;
+  }
+
+  .service-card p {
+    font-size: 0.78rem;
+    display: none;
+  }
+
+  /* Gallery — single column */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .gallery-item {
+    aspect-ratio: 16/10;
+  }
+
+  /* Membership */
+  .plan-card {
+    padding: 28px 20px;
+  }
+
+  .plan-price .amount {
+    font-size: 2.2rem;
+  }
+
+  .plan-features li {
+    font-size: 0.78rem;
+    padding: 7px 0;
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: 24px 18px;
+  }
+
+  .testimonial-card .quote {
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+  }
+
+  .testimonial-card .quote::before {
+    font-size: 2rem;
+  }
+
+  .testimonial-author .avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  .testimonial-author .author-info h4 {
+    font-size: 0.82rem;
+  }
+
+  /* Contact */
+  .contact-item .icon-box {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+  }
+
+  .contact-item .icon-box i {
+    font-size: 0.95rem;
+  }
+
+  .contact-item h4 {
+    font-size: 0.85rem;
+  }
+
+  .contact-item p,
+  .contact-item a {
+    font-size: 0.78rem;
+  }
+
+  .contact-map {
+    height: 180px;
+  }
+
+  /* Footer */
+  .footer-brand p {
+    font-size: 0.82rem;
+  }
+
+  .footer-social a {
+    width: 36px;
+    height: 36px;
+  }
+
+  .footer h4 {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+
+  .footer-links a,
+  .footer-hours li {
+    font-size: 0.82rem;
+  }
+
+  /* WhatsApp — slightly smaller */
+  .whatsapp-float {
+    bottom: 16px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .whatsapp-float i {
+    font-size: 1.3rem;
+  }
+}
+
+/* ========================================
+   RESPONSIVE — VERY SMALL (360px)
+   ======================================== */
+@media (max-width: 360px) {
+  .hero-content h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero-content p {
+    font-size: 0.8rem;
+  }
+
+  .stats-bar .container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-item .stat-number {
+    font-size: 1rem;
+  }
+
+  .about-feature h4 {
+    font-size: 0.58rem;
+  }
+
+  .plan-price .amount {
+    font-size: 2rem;
   }
 }
 
@@ -1335,4 +1773,10 @@ img {
    ======================================== */
 [data-aos] {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Prevent horizontal overflow on any device */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
 }
