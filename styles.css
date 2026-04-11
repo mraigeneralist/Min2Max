@@ -227,6 +227,11 @@ img {
   width: 100%;
 }
 
+/* Remove underline from Join Now button */
+.nav-cta a::after {
+  display: none;
+}
+
 .nav-cta {
   margin-left: 12px;
 }
