@@ -1433,14 +1433,12 @@ img {
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(3, 180px);
-    grid-template-areas:
-      "a b"
-      "c d"
-      "e f";
+    grid-template-areas: none;
     gap: 4px;
   }
 
   .gallery-item {
+    grid-area: auto !important;
     border-radius: 4px;
   }
 
@@ -1650,6 +1648,7 @@ img {
   }
 
   .gallery-item {
+    grid-area: auto !important;
     height: 220px;
   }
 
