@@ -294,8 +294,8 @@ img {
   position: absolute;
   inset: 0;
   background: url('Images/image-7.webp') center center / cover no-repeat;
-  opacity: 0.12;
-  filter: grayscale(0.5) brightness(0.6);
+  opacity: 0.3;
+  filter: grayscale(0.3) brightness(0.5) contrast(1.1);
 }
 
 .hero-bg::after {
